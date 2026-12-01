@@ -1,5 +1,7 @@
 # Unit 12 MVP review
 
+This is a historical record of the MVP checks. For the final release scope, completed improvements, and remaining deployment checks, see the [current README](../README.md).
+
 Local review completed November 13, 2026. This document maps the supplied assignment to the current draft and records what still needs verification after deployment.
 
 ## Assignment coverage
