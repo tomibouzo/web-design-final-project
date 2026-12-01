@@ -4,7 +4,7 @@ Campus Connect is a general-campus student website for finding announcements, ev
 
 ## Current progress
 
-The Unit 12 MVP is merged, and Unit 14 improvements are underway on `week-4-final`. The site includes shared navigation, responsive styling, expandable event details, event/service filtering, a sample dining-menu browser, and an Open-Meteo weather integration. The contact form includes validation and initial EmailJS setup in demo mode. All campus announcements, events, meals, office locations, and opening hours are clearly labeled examples. Live weather readings and the deployed site still need verification on an unrestricted connection.
+The Unit 12 MVP is merged, and Unit 14 improvements are underway on `week-4-final`. The site includes shared navigation, responsive styling, expandable event details, event/service filtering, a sample dining-menu browser, and an Open-Meteo weather integration. The contact form includes validation and initial EmailJS setup in demo mode. All campus announcements, events, meals, office locations, and opening hours are clearly labeled examples. The weather endpoint has returned real Lynchburg readings; checking the final display on the deployed site remains pending.
 
 | Page | Available now | Next steps |
 | --- | --- | --- |
@@ -18,13 +18,13 @@ The professor asked for improvements to functionality, responsive design, and AP
 
 - [x] Improve mobile navigation: retain wrapping, constrain the navigation to the available width, increase spacing, and give links at least 44px tap areas.
 - [x] Darken form-field borders and keep a clear focus indicator on inputs, selects, and the message field.
-- [ ] Verify real Lynchburg weather responses and review loading, error, timeout, and retry behavior.
+- [x] Verify real Lynchburg API responses and review loading, error, timeout, and retry behavior in the application script.
 - [ ] Complete the final review of all three pages on desktop, tablet, and mobile; update documentation to match the finished scope.
 - [ ] Confirm at least 10 descriptive commits and test the GitHub Pages version after the final branch is merged.
 
 The agreed final scope is one live weather API, labeled sample campus/menu content, and a demo contact form that does not send messages. EmailJS delivery is a future improvement, not a second working API.
 
-The navigation and field-style updates were checked in Chrome on December 1, 2026 at seven widths from 320px to 1440px, with keyboard navigation, 200% text on a tablet-sized viewport, and the no-JavaScript fallback. Mobile navigation links have at least 44px tap areas. Normal field borders measure 4.65:1 against white, with a separate visible focus outline. Contact validation checks passed; no email was sent. Weather responses in these layout checks were simulated; live API verification remains pending. These checks are not a full WCAG audit or a physical-phone test.
+The navigation and field-style updates were checked in Chrome on December 1, 2026 at seven widths from 320px to 1440px, with keyboard navigation, 200% text on a tablet-sized viewport, and the no-JavaScript fallback. Mobile navigation links have at least 44px tap areas. Normal field borders measure 4.65:1 against white, with a separate visible focus outline. Contact validation checks passed; no email was sent. Weather responses in those layout checks were simulated. The later real API check is described below. These checks are not a full WCAG audit or a physical-phone test.
 
 ## Technologies
 
@@ -63,12 +63,15 @@ Home requests current model-based weather from [Open-Meteo](https://open-meteo.c
 
 - The fixed location is Lynchburg, Virginia (37.41, -79.18); no browser geolocation is requested.
 - No API key or account is needed for this student/noncommercial use. An internet connection is required.
-- Loading disables the refresh button. Network/HTTP failures, invalid data, and a ten-second timeout show an error and **Try again**. No sample readings substitute for failed requests.
-- **Refresh weather** requests an update. The displayed conditions timestamp identifies the model data time; refreshing may return the same model reading. Without JavaScript, the panel explains that JavaScript is needed.
+- Loading disables the refresh button. Network failures, service errors, invalid data, and a ten-second timeout show a message and **Try again**. A busy service asks the visitor to wait before retrying. Requests never retry automatically.
+- **Refresh weather** requests an update without reusing the browser cache. The displayed conditions timestamp identifies the model data time; refreshing may still return the same model reading. Without JavaScript, the panel explains that JavaScript is needed.
+- During refresh, the last loaded reading stays visible. If the update fails, the status explicitly says that previously loaded weather is shown and directs the visitor to its timestamp. If the first request fails, no readings are shown. No sample readings substitute for failed requests.
 - Data credit and the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) appear in the panel. Temperatures are rounded and WMO condition codes are grouped into readable descriptions.
 - API request parameters and condition codes follow the [Open-Meteo documentation](https://open-meteo.com/en/docs). Implementation: `js/weather.js`.
 
-Weather was checked in Chrome with simulated responses for loading, successful readings, invalid data, network/HTTP errors, timeout/retry, keyboard use, and desktop/mobile layouts. The live endpoint could not be verified in the development environment because its hostname could not be resolved. Confirm real readings through Live Server or GitHub Pages before submission.
+During the MVP phase, weather was checked in Chrome with simulated responses, but real requests were blocked by the development environment. On December 1, 2026, the exact application endpoint returned HTTP 200 with real Lynchburg temperature, feels-like temperature, wind, weather code, and timestamp values. Its response to a request with the GitHub Pages origin also included `Access-Control-Allow-Origin: *`.
+
+The updated application script passed programmatic checks using that real response and controlled responses for loading/refresh, network and service failures, malformed or missing data, timeout/retry, duplicate-request prevention, and preserving previous readings with an explicit warning. Those checks used a small DOM stub rather than a connected browser. Confirm the final weather display through Live Server and the deployed GitHub Pages site before submission.
 
 ## Contact form and initial EmailJS setup
 
@@ -126,7 +129,7 @@ All three pages passed local Chrome checks at desktop, tablet, and phone widths 
 - EmailJS delivery can remain in demo mode for this MVP, which permits initial API setup. Configure and verify the account and recipients before enabling actual delivery.
 - Complete the remaining final-project work and reach at least 10 meaningful commits by Unit 14. This MVP uses six progress commits, in addition to the repository's initial commit; further commits should document actual improvements and review feedback.
 
-The final-project overview differs on whether one or two APIs are required. We are planning weather and EmailJS, but the eligibility of a sending-only integration under the two-real-time-API wording remains to be confirmed.
+The final release follows the assignment's explicit requirement for at least one API displaying live or dynamic content: Open-Meteo weather. EmailJS remains a disabled demonstration and is not counted as a second working API.
 
 ## Future improvements
 
