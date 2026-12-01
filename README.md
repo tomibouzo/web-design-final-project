@@ -4,13 +4,27 @@ Campus Connect is a general-campus student website for finding announcements, ev
 
 ## Current progress
 
-The Unit 12 MVP has completed its local review and is ready for branch review and deployment. It includes shared navigation, responsive styling, expandable event details, event/service filtering, a sample dining-menu browser, and an Open-Meteo weather integration. The contact form includes validation and initial EmailJS setup in demo mode. All campus announcements, events, meals, office locations, and opening hours are clearly labeled examples. Live weather readings and the deployed site still need verification on an unrestricted connection.
+The Unit 12 MVP is merged, and Unit 14 improvements are underway on `week-4-final`. The site includes shared navigation, responsive styling, expandable event details, event/service filtering, a sample dining-menu browser, and an Open-Meteo weather integration. The contact form includes validation and initial EmailJS setup in demo mode. All campus announcements, events, meals, office locations, and opening hours are clearly labeled examples. Live weather readings and the deployed site still need verification on an unrestricted connection.
 
 | Page | Available now | Next steps |
 | --- | --- | --- |
 | Home (`index.html`) | Announcements, searchable/filterable event cards with expandable details, Lynchburg weather integration, dining/support shortcuts | Confirm live readings after deployment |
 | Dining (`dining.html`) | Three-day sample menu with date/meal selection, menu search, and example dining hours | Investigate an actual menu source |
 | Campus Support (`support.html`) | Searchable/filterable service directory, department selection, validated demo contact form, initial EmailJS setup | Connect verified EmailJS account and recipients |
+
+## Final update checklist
+
+The professor asked for improvements to functionality, responsive design, and API integration. The peer review suggested wrapping navigation links on narrow screens and making contact-field borders easier to see.
+
+- [x] Improve mobile navigation: retain wrapping, constrain the navigation to the available width, increase spacing, and give links at least 44px tap areas.
+- [x] Darken form-field borders and keep a clear focus indicator on inputs, selects, and the message field.
+- [ ] Verify real Lynchburg weather responses and review loading, error, timeout, and retry behavior.
+- [ ] Complete the final review of all three pages on desktop, tablet, and mobile; update documentation to match the finished scope.
+- [ ] Confirm at least 10 descriptive commits and test the GitHub Pages version after the final branch is merged.
+
+The agreed final scope is one live weather API, labeled sample campus/menu content, and a demo contact form that does not send messages. EmailJS delivery is a future improvement, not a second working API.
+
+The navigation and field-style updates were checked in Chrome on December 1, 2026 at seven widths from 320px to 1440px, with keyboard navigation, 200% text on a tablet-sized viewport, and the no-JavaScript fallback. Mobile navigation links have at least 44px tap areas. Normal field borders measure 4.65:1 against white, with a separate visible focus outline. Contact validation checks passed; no email was sent. Weather responses in these layout checks were simulated; live API verification remains pending. These checks are not a full WCAG audit or a physical-phone test.
 
 ## Technologies
 
