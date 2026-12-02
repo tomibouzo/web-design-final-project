@@ -6,6 +6,7 @@
   --campus-ink: #23362d;
   --campus-muted: #5d6b62;
   --campus-line: #dce3dc;
+  --campus-field-border: #69786e;
   --campus-tint: #eaf0e8;
 }
 
@@ -79,6 +80,14 @@ p:last-child { margin-bottom: 0; }
 .contact-panel { scroll-margin-top: 1.5rem; }
 #contact-form { scroll-margin-top: 1.5rem; }
 .form-label { font-size: 0.9rem; font-weight: 700; }
+/* Darker boundaries distinguish empty fields from the white panels. */
+.form-control, .form-select { border-color: var(--campus-field-border); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--campus-green);
+  outline: 3px solid #a45d14;
+  outline-offset: 2px;
+  box-shadow: none;
+}
 .filter-panel { margin-bottom: 0.8rem; }
 .filter-panel > .btn { margin-top: 1rem; }
 .results-status { margin-bottom: 1rem; }
@@ -112,8 +121,11 @@ p:last-child { margin-bottom: 0; }
 /* Bootstrap stacks the page columns; these rules adapt the shared details. */
 @media (max-width: 767.98px) {
   .header-inner { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
-  .site-nav { gap: 0.15rem; }
-  .site-nav a { padding: 0.6rem 0.7rem; }
+  /* Let links wrap within the header and keep separate, generous tap areas. */
+  .header-inner nav { width: 100%; min-width: 0; }
+  .site-nav { gap: 0.5rem; }
+  .site-nav li { min-width: 0; }
+  .site-nav a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0.6rem 0.8rem; overflow-wrap: anywhere; }
   .page-content { padding-top: 2rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }

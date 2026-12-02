@@ -45,21 +45,29 @@ function setupWeather() {
   }
 
   async function loadWeather() {
-    // One request at a time; retries always start with a clean display.
+    // One request at a time. Keep an existing reading visible during refresh.
     if (refresh.disabled) return;
     const hadFocus = document.activeElement === refresh;
+    const hadReading = !details.hidden;
     refresh.disabled = true;
     panel.setAttribute("aria-busy", "true");
-    details.hidden = true;
-    status.textContent = "Loading Lynchburg weather...";
+    status.textContent = hadReading ? "Refreshing Lynchburg weather..." : "Loading Lynchburg weather...";
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
+    let failureMessage = "Weather could not be loaded. Check your connection and try again.";
 
     try {
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) throw new Error("Weather request failed");
+      // Refresh asks for a new response rather than reusing the browser cache.
+      const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+      if (!response.ok) {
+        failureMessage = response.status === 429
+          ? "The weather service is busy. Wait a moment and try again."
+          : "The weather service is temporarily unavailable. Please try again later.";
+        throw new Error("Weather request failed");
+      }
+      failureMessage = "The weather service returned incomplete or unreadable data. Please try again later.";
       const data = await response.json();
-      const current = data.current;
+      const current = data?.current;
       // Reject missing/null values rather than displaying misleading zeros.
       if (!current || ![current.temperature_2m, current.apparent_temperature,
         current.weather_code, current.wind_speed_10m, current.time].every(Number.isFinite)) {
@@ -83,9 +91,12 @@ function setupWeather() {
       refresh.textContent = "Refresh weather";
     } catch (error) {
       // Never replace a failed request with invented or sample live readings.
-      status.textContent = error.name === "AbortError"
+      const message = error.name === "AbortError"
         ? "The weather request timed out. Please try again."
-        : "Weather could not be loaded. Check your connection and try again.";
+        : failureMessage;
+      status.textContent = hadReading
+        ? `${message} Previously loaded weather is shown; check its timestamp.`
+        : message;
       refresh.textContent = "Try again";
     } finally {
       clearTimeout(timeout);
