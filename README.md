@@ -5,7 +5,7 @@ Campus Connect brings campus events, dining information, support services, and L
 - [GitHub repository](https://github.com/tomibouzo/web-design-final-project)
 - [GitHub Pages website](https://tomibouzo.github.io/web-design-final-project/)
 
-The MVP is published from `main`. Final improvements are on `week-4-final` and will appear on the website after that branch is pushed, merged, and deployed.
+The final improvements are merged into `main` and published on GitHub Pages. The deployment workflow completed successfully; the final browser checks listed below remain pending.
 
 ## Features and use
 
@@ -57,7 +57,7 @@ Open the repository folder itself in VS Code. Right-click `index.html` and selec
 
 Alternatively, with Python installed, run `python -m http.server 8000` from the repository folder, then visit `http://localhost:8000/`. Stop the server with Ctrl+C. Double-clicking `index.html` also allows a basic file preview. An internet connection is required for weather.
 
-The clone opens the published `main` version. Once the final branch is available on GitHub, use `git switch week-4-final` to review it before merging.
+The clone opens the published `main` version, including the merged final improvements. Create a separate branch before making further changes.
 
 ## Weather API
 
@@ -77,18 +77,19 @@ The professor requested refinement of functionality, responsive design, and API 
 - [x] Darken input/select/textarea borders and provide visible focus outlines. Normal borders have 4.65:1 contrast against white.
 - [x] Verify real Lynchburg API responses and improve refresh recovery and service-error messages.
 - [x] Review the local pages, resource paths, comments, and documentation against the agreed final scope.
-- [x] Maintain at least 10 descriptive commits in the final branch.
-- [ ] Push and merge the final branch, then confirm the final Pages deployment and repeat the website checks below.
+- [x] Maintain at least 10 descriptive commits in the project history.
+- [x] Push and merge the final improvements and confirm the successful Pages deployment.
+- [ ] Complete the final browser checks of the deployed website listed below.
 
 On December 1, 2026, Chrome checks of the layout and contact form passed at seven widths from 320px to 1440px, including keyboard navigation, focus indicators, 200% text on a tablet-sized viewport, and no-JavaScript fallbacks. Without JavaScript, lists and the sample lunch remain visible, weather explains its requirement, and the contact form stays disabled.
 
-The live weather endpoint returned HTTP 200 and real readings. It also returned a browser-accessible CORS header for the Pages origin. Updated weather behavior passed programmatic checks using that response and controlled failures, including timeout/retry and retaining previous readings. Those checks used a DOM stub, not a live browser. Source/resource checks and JavaScript syntax checks passed. The published MVP was reachable during the final review; the final branch still requires browser verification after deployment. No emails were sent.
+The live weather endpoint returned HTTP 200 and real readings. It also returned a browser-accessible CORS header for the Pages origin. Updated weather behavior passed programmatic checks using that response and controlled failures, including timeout/retry and retaining previous readings. Those checks used a DOM stub, not a live browser. Source/resource checks and JavaScript syntax checks passed. The final improvements are now merged and deployed; browser verification of the deployed version remains pending. No emails were sent.
 
 These checks do not establish complete WCAG conformance, physical-phone coverage, or cross-browser certification. [Earlier MVP review notes](docs/mvp-review.md) are a historical record; this README describes the final scope and remaining checks.
 
 ## Deployment and final website check
 
-Pages publishes `main` from `/(root)`. After final branch review and authorization, push `week-4-final`, merge it into `main` while preserving its individual commits, and wait for the **pages build and deployment** workflow to succeed in GitHub Actions. No build command is needed.
+Pages publishes `main` from `/(root)`. The final improvements have been merged and the **pages build and deployment** workflow has completed successfully. For future updates, push a separate review branch when authorized, merge it into `main` while preserving its individual commits, and confirm the new deployment succeeds in GitHub Actions. No build command is needed.
 
 If configuring Pages for the first time, use **Settings > Pages > Build and deployment > Deploy from a branch**, select `main` and `/(root)`, then save. See the [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
